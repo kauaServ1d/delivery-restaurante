@@ -1,0 +1,11 @@
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+
+# Dependências e logs (caso o projeto evolua)
+node_modules/
+*.log
