@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Painel do restaurante Sabor & Brasa: veja os pedidos recebidos e atualize o status de cada um.">
+  <title>Painel do restaurante — Sabor &amp; Brasa</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="demo-bar" role="note">
+    <strong>Modo demo:</strong> os pedidos exibidos aqui são os feitos neste navegador (localStorage). Nenhum dado sai do seu aparelho.
+  </div>
+
+  <header class="header">
+    <a class="logo" href="index.html" aria-label="Voltar para a loja">
+      <span class="logo-mark" aria-hidden="true">🍔</span>
+      <span>Sabor <em>&amp;</em> Brasa</span>
+    </a>
+    <nav class="nav" aria-label="Navegação do painel">
+      <a href="index.html">← Voltar para a loja</a>
+      <a href="index.html#acompanhar">Acompanhamento do cliente</a>
+    </nav>
+  </header>
+
+  <main class="section painel">
+    <div class="section-head">
+      <div>
+        <h1>Painel do restaurante</h1>
+        <p>Veja os pedidos recebidos e avance o status: recebido → preparando → saiu para entrega → entregue.</p>
+      </div>
+      <div class="painel-actions">
+        <button class="btn btn-secondary" id="seedBtn" type="button">Gerar pedidos de exemplo</button>
+        <button class="btn btn-danger-ghost" id="clearBtn" type="button">Limpar pedidos</button>
+      </div>
+    </div>
+
+    <section class="stats" id="stats" aria-label="Resumo dos pedidos"></section>
+
+    <div class="categories" id="statusFilters" aria-label="Filtrar pedidos por status"></div>
+
+    <div class="orders-list" id="ordersList"></div>
+    <p class="empty-state" id="ordersEmpty" hidden>
+      Nenhum pedido por aqui ainda. Faça um pedido na <a href="index.html">loja</a> ou clique em “Gerar pedidos de exemplo”.
+    </p>
+  </main>
+
+  <footer class="footer">
+    <p><strong>Sabor &amp; Brasa</strong> — painel demonstrativo. Projeto de <a href="https://github.com/kauaServ1d" target="_blank" rel="noopener">Kauã Silva de Souza Levino</a>.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/painel.js"></script>
+</body>
+</html>

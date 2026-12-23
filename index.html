@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sabor & Brasa — delivery de restaurante com cardápio, carrinho, cupom, checkout e acompanhamento de pedido. Projeto demonstrativo em HTML, CSS e JavaScript.">
+  <title>Sabor &amp; Brasa — Delivery</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="demo-bar" role="note">
+    <strong>Modo demo:</strong> nenhum pedido real é enviado. Os dados ficam salvos apenas no seu navegador (localStorage).
+  </div>
+
+  <header class="header">
+    <a class="logo" href="#inicio" aria-label="Sabor e Brasa - início">
+      <span class="logo-mark" aria-hidden="true">🍔</span>
+      <span>Sabor <em>&amp;</em> Brasa</span>
+    </a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#acompanhar">Acompanhar pedido</a>
+      <a href="painel.html">Painel do restaurante</a>
+    </nav>
+    <button class="cart-button" id="openCartBtn" type="button" aria-haspopup="dialog">
+      🛒 Carrinho <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-text">
+        <span class="badge">🔥 Aberto agora · entrega em 30–45 min</span>
+        <h1>Comida de verdade, direto na sua porta.</h1>
+        <p>Lanches artesanais, pizzas, pratos executivos e sobremesas. Monte seu pedido, use um cupom e acompanhe cada etapa da entrega.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cardapio">Ver cardápio</a>
+          <a class="btn btn-ghost" href="#acompanhar">Acompanhar pedido</a>
+        </div>
+        <ul class="hero-info">
+          <li><strong>R$ 6,90</strong><span>taxa de entrega</span></li>
+          <li><strong>Grátis</strong><span>em pedidos acima de R$ 80</span></li>
+          <li><strong>4,9 ★</strong><span>avaliação fictícia da demo</span></li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-plate">
+          <span class="hero-emoji main">🍔</span>
+          <span class="hero-emoji float f1">🍕</span>
+          <span class="hero-emoji float f2">🍟</span>
+          <span class="hero-emoji float f3">🥤</span>
+          <span class="hero-emoji float f4">🍰</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cardápio -->
+    <section class="section" id="cardapio">
+      <div class="section-head">
+        <div>
+          <h2>Cardápio</h2>
+          <p>Escolha uma categoria ou busque pelo nome do prato.</p>
+        </div>
+        <label class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="searchInput" placeholder="Buscar no cardápio..." aria-label="Buscar no cardápio">
+        </label>
+      </div>
+
+      <div class="categories" id="categories" role="tablist" aria-label="Categorias do cardápio"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+      <p class="empty-state" id="menuEmpty" hidden>Nenhum item encontrado. Tente outra busca ou categoria.</p>
+    </section>
+
+    <!-- Acompanhamento -->
+    <section class="section tracking" id="acompanhar">
+      <div class="section-head">
+        <div>
+          <h2>Acompanhar pedido</h2>
+          <p>Depois de finalizar a compra, o status do pedido aparece aqui e avança em simulação. Você também pode mudar o status pelo <a href="painel.html">painel do restaurante</a>.</p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="autoAdvanceToggle" checked>
+          <span>Avanço automático (simulação)</span>
+        </label>
+      </div>
+      <div id="trackingArea"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>Sabor &amp; Brasa</strong> — restaurante fictício criado para demonstração de portfólio.</p>
+    <p>Projeto de <a href="https://github.com/kauaServ1d" target="_blank" rel="noopener">Kauã Silva de Souza Levino</a> · HTML, CSS e JavaScript puro, com PHP/MySQL opcionais.</p>
+  </footer>
+
+  <!-- Carrinho (drawer) -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <div class="drawer-head">
+      <h2 id="cartTitle">Seu carrinho</h2>
+      <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Fechar carrinho">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="cartItems"></div>
+      <p class="empty-state" id="cartEmpty">Seu carrinho está vazio. Adicione algo gostoso do cardápio. 🍽️</p>
+
+      <div class="free-shipping" id="freeShippingBox" hidden>
+        <p id="freeShippingText"></p>
+        <div class="progress"><div class="progress-bar" id="freeShippingBar"></div></div>
+      </div>
+
+      <form class="coupon-form" id="couponForm">
+        <label for="couponInput">Cupom de desconto</label>
+        <div class="coupon-row">
+          <input type="text" id="couponInput" placeholder="Ex.: BEMVINDO10" autocomplete="off">
+          <button class="btn btn-secondary" type="submit">Aplicar</button>
+        </div>
+        <p class="hint">Cupons da demo: <button type="button" class="coupon-chip" data-coupon="BEMVINDO10">BEMVINDO10</button> (10%) · <button type="button" class="coupon-chip" data-coupon="SABOR15">SABOR15</button> (15% acima de R$ 60)</p>
+        <p class="coupon-feedback" id="couponFeedback" role="status"></p>
+      </form>
+
+      <dl class="totals" id="cartTotals"></dl>
+
+      <!-- Checkout -->
+      <form class="checkout" id="checkoutForm" novalidate>
+        <h3>Finalizar pedido</h3>
+        <label>Nome completo *
+          <input type="text" id="customerName" placeholder="Seu nome" autocomplete="name" required>
+        </label>
+        <label>Telefone (WhatsApp)
+          <input type="tel" id="customerPhone" placeholder="(19) 99999-9999" autocomplete="tel">
+        </label>
+        <label>Endereço de entrega *
+          <input type="text" id="customerAddress" placeholder="Rua, número, bairro, cidade" autocomplete="street-address" required>
+        </label>
+        <label>Complemento / ponto de referência
+          <input type="text" id="customerComplement" placeholder="Apto, bloco, referência...">
+        </label>
+
+        <fieldset class="payment">
+          <legend>Forma de pagamento *</legend>
+          <label class="payment-option"><input type="radio" name="payment" value="Pix" checked> <span>💠 Pix</span></label>
+          <label class="payment-option"><input type="radio" name="payment" value="Cartão"> <span>💳 Cartão (na entrega)</span></label>
+          <label class="payment-option"><input type="radio" name="payment" value="Dinheiro"> <span>💵 Dinheiro</span></label>
+        </fieldset>
+
+        <label id="changeField" hidden>Troco para quanto?
+          <input type="number" id="changeFor" min="0" step="0.01" placeholder="Ex.: 100">
+        </label>
+
+        <label>Observação do pedido
+          <textarea id="orderNote" rows="3" placeholder="Ex.: tirar a cebola, ponto da carne, etc."></textarea>
+        </label>
+
+        <p class="form-error" id="checkoutError" role="alert"></p>
+        <button class="btn btn-primary btn-block" type="submit" id="submitOrderBtn">Confirmar pedido</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
